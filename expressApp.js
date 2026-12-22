@@ -155,7 +155,7 @@ app.use((req, res) => {
     res.status(404).json({ message: "Route not found" });
 });
 
-app.use((err, req, res, next) => {
+    app.use((err, req, res, next) => {
     if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
         return res.status(400).json({ message: "Invalid JSON in request body" });
     }
