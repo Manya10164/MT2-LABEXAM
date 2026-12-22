@@ -14,7 +14,6 @@ db.dishes.insertMany([
     { id: 6, name: "Chole Bhature", cuisine: "Indian", category: "Main Course", price: 110, quantityAvailable: 0 }
 ])
 
-// Q5. Insert Veg Sandwich, then display all Snacks dishes.
 db.dishes.insertOne({
     id: 7,
     name: "Veg Sandwich",
@@ -26,31 +25,26 @@ db.dishes.insertOne({
 
 db.dishes.find({ category: "Snacks" })
 
-// Q6. Display name and price for prices from 70 to 110 inclusive.
 db.dishes.find(
     { price: { $gte: 70, $lte: 110 } },
     { _id: 0, name: 1, price: 1 }
 )
 
-// Q7. Available Breakfast and Beverages dishes, sorted by price ascending.
 db.dishes.find({
     category: { $in: ["Breakfast", "Beverages"] },
     quantityAvailable: { $gt: 0 }
 }).sort({ price: 1 })
 
-// Q8. Increase every Snacks dish price by 10.
 db.dishes.updateMany(
     { category: "Snacks" },
     { $inc: { price: 10 } }
 )
 
-// Add chef-special to dish id 3 without creating duplicate tags.
 db.dishes.updateOne(
     { id: 3 },
     { $addToSet: { tags: "chef-special" } }
 )
 
-// Q9. One bulkWrite call; operations execute in the listed order.
 db.dishes.bulkWrite([
     {
         insertOne: {
